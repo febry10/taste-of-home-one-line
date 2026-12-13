@@ -11,7 +11,7 @@ The line (187 characters, within the 1-200 gate):
   then slides it onto warm toast as Dad reaches for the salt.
 """
 
-import os
+from pathlib import Path
 
 LINE = (
     "A plain omelette tastes like home because Mum cooks it low in "
@@ -20,10 +20,12 @@ LINE = (
 )
 
 
+OUTPUT_PATH = Path("/output") / "entry.txt"
+
+
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
